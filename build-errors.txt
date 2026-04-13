@@ -1,0 +1,8 @@
+src/features/finance/FinancePage.tsx(182,119): error TS2322: Type '{ title: string; value: string; icon: Element; trend: string | undefined; index: number; }' is not assignable to type 'IntrinsicAttributes & KPICardProps'.
+  Property 'trend' does not exist on type 'IntrinsicAttributes & KPICardProps'.
+src/features/finance/FinancePage.tsx(183,109): error TS2322: Type '{ title: string; value: string; icon: Element; trend: string; index: number; }' is not assignable to type 'IntrinsicAttributes & KPICardProps'.
+  Property 'trend' does not exist on type 'IntrinsicAttributes & KPICardProps'.
+src/features/finance/FinancePage.tsx(189,19): error TS2322: Type '{ children: Element[]; style: { marginBottom: number; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.
+src/features/inventory/InventoryPage.tsx(164,15): error TS2322: Type '{ children: Element; style: { marginBottom: number; background: string; border: string; }; }' is not assignable to type 'IntrinsicAttributes & CardProps'.
+  Property 'style' does not exist on type 'IntrinsicAttributes & CardProps'.
