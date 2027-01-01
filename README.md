@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
+# Restaurant ERP — Staff Back Office
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React/TypeScript operations dashboard for restaurant administrators, managers and employees. The UI covers core service operations, supply chain, personnel, finance and configuration, with role-aware navigation.
 
-Currently, two official plugins are available:
+**Stack:** React · TypeScript · Vite · Zustand · React Router · Recharts · React Hook Form · Zod
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Architecture
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```mermaid
+flowchart LR
+    S[Staff member] --> R[Role-aware router]
+    R --> F[Feature pages]
+    F --> K[Reusable data, KPI and feedback components]
+    F --> A[API client and auth state]
+    A --> B[Restaurant ERP REST API]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Component | Repository | Role |
+| --- | --- | --- |
+| API | [erp-backend](https://github.com/YasserKhiat/erp-backend) | Business rules, persistence and authentication |
+| Customer portal | [erp-front-end-client](https://github.com/YasserKhiat/erp-front-end-client) | Customer ordering and reservations |
+| Staff dashboard | [erp-frontend-backoffice](https://github.com/YasserKhiat/erp-frontend-backoffice) | Restaurant operations and management |
+| Alternate staff UI | [erp-front-end](https://github.com/YasserKhiat/erp-front-end) | Separate back-office implementation |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Operational features
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Area | Functionality |
+| --- | --- |
+| Restaurant | Menu, orders, reservations, tables |
+| Supply chain | Inventory, suppliers and purchase orders |
+| Staff | Employees, attendance and payroll |
+| Finance | Payments, finance and management views |
+| Access | Role guards, login and unauthorized states |
+
+Explore [feature modules](src/features), [shared components](src/components), and the [router](src/app/Router.tsx). Frontend role guards are for UX; authorization must also be enforced by the backend.
+
+## Run locally
+
+Start the [ERP backend](https://github.com/YasserKhiat/erp-backend) first. Use a Node release compatible with the installed Vite version (check the package manifest).
+
+```bash
+git clone https://github.com/YasserKhiat/erp-frontend-backoffice.git
+cd erp-frontend-backoffice
+npm ci
+cp .env.example .env
+npm run dev
 ```
+
+Set `VITE_API_BASE_URL=http://localhost:3000` or the URL of your own backend. Open the Vite URL shown in the terminal.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run build
+```
+
+This is a development project. No automated UI test suite is configured, and the repository contains a historical build error report. A fresh successful build and role-based integration checks are prerequisites for a portfolio release.
+
+## Next steps
+
+- Verify every role and API workflow with a disposable backend.
+- Add CI and component/end-to-end tests.
+- Capture real screenshots once the build is verified.
