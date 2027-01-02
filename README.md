@@ -20,7 +20,6 @@ flowchart LR
 | API | [erp-backend](https://github.com/YasserKhiat/erp-backend) | Business rules, persistence and authentication |
 | Customer portal | [erp-front-end-client](https://github.com/YasserKhiat/erp-front-end-client) | Customer ordering and reservations |
 | Staff dashboard | [erp-frontend-backoffice](https://github.com/YasserKhiat/erp-frontend-backoffice) | Restaurant operations and management |
-| Alternate staff UI | [erp-front-end](https://github.com/YasserKhiat/erp-front-end) | Separate back-office implementation |
 
 ## Operational features
 
